@@ -130,7 +130,7 @@ class Aluno(Base):
     atualizado_em = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     usuario = relationship("Usuario", back_populates="aluno")
-    matriculas = relationship("Matricula", back_populates="aluno")
+    matriculas = relationship("Matricula", foreign_keys="[Matricula.aluno_id]", back_populates="aluno")
     pagamentos = relationship("Pagamento", back_populates="aluno")
     frequencias = relationship("Frequencia", back_populates="aluno")
     evolucao = relationship("EvolucaoAluno", back_populates="aluno")

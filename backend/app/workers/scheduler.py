@@ -13,7 +13,7 @@ def _run_notificacoes():
     try:
         from app.services.notificacao_service import job_notificacoes_vencimento
         n = job_notificacoes_vencimento(db)
-        print(f"[SCHEDULER] notificações enviadas: {n}")
+        print(f"[SCHEDULER] notificacoes enviadas: {n}")
     finally:
         db.close()
 
@@ -23,7 +23,7 @@ def _run_evasao():
     try:
         from app.services.notificacao_service import job_alerta_evasao
         n = job_alerta_evasao(db)
-        print(f"[SCHEDULER] alertas evasão: {n}")
+        print(f"[SCHEDULER] alertas evasao: {n}")
     finally:
         db.close()
 

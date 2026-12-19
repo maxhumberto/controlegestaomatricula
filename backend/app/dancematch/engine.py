@@ -18,7 +18,7 @@ from typing import List, Optional, Tuple
 from sqlalchemy.orm import Session
 
 from app.models.models import (
-    Aluno, Aula, FrequenciaAluno, NivelAluno, PapelDanca, ParAula, Turma
+    Aluno, Aula, Frequencia, NivelAluno, PapelDanca, ParAula, Turma
 )
 
 

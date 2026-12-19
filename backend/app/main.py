@@ -14,14 +14,22 @@ from app.api.v1 import router as api_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
+    # Startup — create tables
     Base.metadata.create_all(bind=engine)
-    scheduler = create_scheduler()
-    scheduler.start()
-    print(f"✅ {settings.APP_NAME} v{settings.APP_VERSION} started")
+
+    # Start scheduler (non-fatal if Redis/external deps unavailable)
+    scheduler = None
+    try:
+        scheduler = create_scheduler()
+        scheduler.start()
+    except Exception as e:
+        print(f"[WARN] Scheduler not started: {e}")
+
+    print(f"[OK] {settings.APP_NAME} v{settings.APP_VERSION} started")
     yield
     # Shutdown
-    scheduler.shutdown()
+    if scheduler and scheduler.running:
+        scheduler.shutdown()
 
 
 app = FastAPI(

@@ -99,14 +99,23 @@ def recomendar_parceiros(
     if not aluno:
         raise HTTPException(404, "Aluno não encontrado")
 
-    q = db.query(Aluno).filter(Aluno.id != aluno_id)
     if turma_id:
-        q = q.join(Matricula).filter(
-            Matricula.turma_id == turma_id,
-            Matricula.status == StatusMatricula.ativa,
+        # Directly query Matricula for aluno_ids in the turma
+        matriculas_turma = (
+            db.query(Matricula.aluno_id)
+            .filter(
+                Matricula.turma_id == turma_id,
+                Matricula.status == StatusMatricula.ativa,
+                Matricula.aluno_id != aluno_id,
+            )
+            .all()
         )
+        candidato_ids = [row[0] for row in matriculas_turma]
+        rows = db.query(Aluno).filter(Aluno.id.in_(candidato_ids)).all()
+    else:
+        rows = db.query(Aluno).filter(Aluno.id != aluno_id).all()
 
-    candidatos = [_build_profile(a) for a in q.all()]
+    candidatos = [_build_profile(a) for a in rows]
     profile = _build_profile(aluno)
     return recommend_partners(profile, candidatos, top_n)
 
